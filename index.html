@@ -140,6 +140,7 @@ textarea{min-height:70px;resize:vertical}
 .wchart{width:100%;height:auto;display:block;margin-top:8px}
 .wrow{display:flex;gap:8px;align-items:center}
 .wrow input{flex:1}
+.mobz{flex-wrap:wrap}.mobex .body p{margin-bottom:8px}.mobex .lbl{margin-top:10px}.mobex .tag{white-space:nowrap;flex-shrink:0}.prec li{color:#e8b48a}.prec li::marker{color:#c0392b}
 .kx{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.kx span{flex:1;display:flex;flex-direction:column}.kx small{color:var(--muted)}.kx button{padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--ink)}
 .kl{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.kl input{width:100%}
 .costbox{display:flex;gap:10px;margin-top:4px}.costbox div{flex:1;background:var(--soft);border-radius:10px;padding:10px 12px}.costbox b{display:block;font-size:20px;color:var(--gold2);font-family:Cinzel,serif}.costbox span{font-size:12px;color:var(--muted)}
@@ -291,8 +292,8 @@ details.sect>summary small{font-size:12px;color:var(--muted);font-family:'EB Gar
 
 <script>
 const CASTLE=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#2a2150"/> <stop offset=".65" stop-color="#171230"/> <stop offset="1" stop-color="#0c0a16"/> </linearGradient> <radialGradient id="cglow" cx=".5" cy=".5" r=".5"> <stop offset="0" stop-color="#f4cf6a" stop-opacity=".55"/> <stop offset="1" stop-color="#f4cf6a" stop-opacity="0"/> </radialGradient> <filter id="cw" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter> </defs> <rect width="512" height="512" fill="url(#csky)"/> <!-- étoiles --> <g fill="#e9dcb8"> <circle cx="70" cy="80" r="2"/><circle cx="130" cy="140" r="1.4"/><circle cx="200" cy="60" r="1.8"/> <circle cx="300" cy="95" r="1.3"/><circle cx="460" cy="190" r="1.6"/><circle cx="50" cy="210" r="1.3"/> <circle cx="250" cy="35" r="1.2"/><circle cx="440" cy="40" r="1.4"/> </g> <!-- lune --> <mask id="cm"><rect width="512" height="512" fill="#fff"/><circle cx="414" cy="98" r="42" fill="#000"/></mask> <circle cx="392" cy="112" r="46" fill="#efe0ae" mask="url(#cm)"/> <!-- colline --> <path d="M0 470 Q256 395 512 470 V512 H0Z" fill="#0a0812"/> <!-- château --> <g fill="#0e0b18"> <!-- tour gauche --> <rect x="104" y="250" width="60" height="200"/> <path d="M94 252 L134 150 L174 252Z"/> <!-- petite tour gauche --> <rect x="168" y="300" width="40" height="150"/> <path d="M162 302 L188 240 L214 302Z"/> <!-- donjon --> <rect x="212" y="205" width="88" height="245"/> <path d="M202 207 L256 92 L310 207Z"/> <!-- petite tour droite --> <rect x="304" y="290" width="40" height="160"/> <path d="M298 292 L324 232 L350 292Z"/> <!-- tour droite --> <rect x="348" y="238" width="62" height="212"/> <path d="M338 240 L379 140 L420 240Z"/> <!-- remparts crénelés --> <path d="M86 450 V352 h14 v-14 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v14 H330 v-14 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v14 V450Z"/> <!-- flèche + drapeau --> <rect x="254" y="62" width="4" height="34"/> </g> <path d="M258 64 L284 72 L258 80Z" fill="#9c2f2f"/> <!-- fenêtres éclairées --> <g fill="#f4c55e"> <g filter="url(#cw)" opacity=".9"> <path d="M248 250 h16 v-16 a8 8 0 0 0 -16 0Z"/><path d="M128 300 h12 v-12 a6 6 0 0 0 -12 0Z"/> <path d="M373 290 h12 v-12 a6 6 0 0 0 -12 0Z"/><path d="M248 320 h16 v-16 a8 8 0 0 0 -16 0Z"/> </g> <path d="M248 250 h16 v-16 a8 8 0 0 0 -16 0Z"/> <path d="M248 320 h16 v-16 a8 8 0 0 0 -16 0Z"/> <path d="M128 300 h12 v-12 a6 6 0 0 0 -12 0Z"/> <path d="M128 360 h12 v-12 a6 6 0 0 0 -12 0Z"/> <path d="M373 290 h12 v-12 a6 6 0 0 0 -12 0Z"/> <path d="M182 340 h10 v-10 a5 5 0 0 0 -10 0Z"/> <path d="M318 330 h10 v-10 a5 5 0 0 0 -10 0Z"/> <path d="M373 350 h12 v-12 a6 6 0 0 0 -12 0Z"/> </g> <!-- porte --> <path d="M236 450 V402 a20 20 0 0 1 40 0 V450Z" fill="#f4c55e" opacity=".8"/> <circle cx="256" cy="420" r="70" fill="url(#cglow)" opacity=".35"/> </svg> `;
-const C={knee:'var(--knee)',back:'var(--back)',mix:'var(--mix)',cardio:'var(--cardio)',stretch:'var(--stretch)',upper:'var(--upper)',glob:'var(--glob)',kine:'var(--kine)'};
-const ZL={knee:'Genou',back:'Dos',cardio:'Cardio',stretch:'Étirement',upper:'Haut du corps',kine:'Kiné'};
+const C={knee:'var(--knee)',back:'var(--back)',mix:'var(--mix)',cardio:'var(--cardio)',stretch:'var(--stretch)',upper:'var(--upper)',glob:'var(--glob)',kine:'var(--kine)',mob:'var(--stretch)'};
+const ZL={knee:'Genou',back:'Dos',cardio:'Cardio',stretch:'Étirement',upper:'Haut du corps',kine:'Kiné',mob:'Mobilité'};
 
 /* ---------- Exercices ---------- */
 /* m = adaptation pour le genou */
@@ -381,7 +382,7 @@ const PROGS={
 /* ---------- Stockage (navigateur) ---------- */
 const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 (function(){const h=S.get('hist',[]);if(h.some(x=>x.t&&!x.id)){S.set('hist',h.map(x=>x.id?x:{id:'old'+x.t,date:new Date(x.t).toISOString(),prog:x.p,programme:x.p,phase:(x.l||0)+1,duree_s:x.s,douleur:x.pain,exercices:[]}))}})();
-let level=S.get('lvl',0), tab='home', libF='all';
+let level=S.get('lvl',0), tab='home', libF='all', libMode='lib';
 /* ---------- Exercices du kiné & reprise du haut du corps ---------- */
 Object.assign(EX,{
   epaulesCercles:{n:"Cercles d'épaules",z:'upper',eq:"Aucun",t:'reps',d:"Debout, bras relâchés le long du corps. Fais de grands cercles lents avec les épaules, vers l'arrière.",c:["Lent et ample, sans forcer","Bras relâchés","Cou détendu, menton neutre"],m:"Arrête si des fourmillements apparaissent dans le bras."},
@@ -394,6 +395,7 @@ const REPRISE_REGLES="Si la douleur ou les fourmillements du bras augmentent pen
 function exosKine(){return (S.get('exosKine',[])||[]).filter(x=>x&&x.n)}
 function repriseSt(){return S.get('reprise',null)||{on:false,palier:1}}
 function refreshDyn(){
+  if(typeof mobProgs==='function')mobProgs();
   Object.keys(EX).forEach(k=>{if(k.startsWith('k_'))delete EX[k]});
   const ks=exosKine();
   ks.forEach(x=>{const c=(x.c||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
@@ -604,8 +606,8 @@ const NEVNOTE={deadbug:"Névralgie : garde les bras posés au sol le long du cor
   pont:"Névralgie : bras le long du corps, sans appuyer fort dessus.",decharge:"Névralgie : si ça soulage, un petit coussin sous la tête."};
 function nevOn(){return !!S.get('nev',false)}
 function itemsOf(k){const p=PROGS[k];const it=(fmtCourt()&&COURTE[k]&&!p.itemsOverride)?COURTE[k]:p.items;if(!nevOn()||p.noNev)return it;const out=[];it.forEach(x=>{if(HAUT.has(x[0])&&x[5]&&!HAUT.has(x[5]))out.push([x[5],x[1],x[2],x[3],x[4]]);else if(HAUT.has(x[0])){const pv=out[out.length-1];if(pv&&x[4]!=null&&x[4]>=45){out[out.length-1]=pv.slice();out[out.length-1][4]=x[4]}}else out.push(x)});return out}
-function estMin(p){const k=Object.keys(PROGS).find(x=>PROGS[x]===p);let s=0;itemsOf(k).forEach(([id,se,r,rest])=>{const e=EX[id];const n=se[level];if(!n)return;const w=e.t==='time'?r[level]:r[level]*4;s+=n*w*(e.side?2:1)+(n-1)*rest+(n>1||e.t!=='time'?20:0)});return Math.round(s/60)}
-const APPV='2026-12-17 · 23';
+function estMin(p){const k=Object.keys(PROGS).find(x=>PROGS[x]===p);let s=0;itemsOf(k).forEach(([id,se,r,rest])=>{const e=EX[id];const n=se[level];if(!n)return;const tp=typeof TEMPO!=='undefined'&&TEMPO[id];const w=e.t==='time'?r[level]:r[level]*(tp?tp.reduce((a,x)=>a+x[1],0)+.7:4);s+=n*w*(e.side?2:1)+(n-1)*rest+(n>1||e.t!=='time'?20:0)});return Math.round(s/60)}
+const APPV='2026-12-17 · 24';
 async function hardReload(){try{const r=await navigator.serviceWorker?.getRegistrations();for(const x of r||[])await x.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()}
 function softRefresh(){
   // met à jour l'état de synchro sans recharger l'écran
@@ -645,7 +647,7 @@ function home(){
   <div class="tiles">${Object.entries(PROGS).filter(([k,p])=>!p.douce&&!p.etir&&!p.glob&&!p.kine&&!p.reprise&&!(nevOn()&&p.enchaine)).map(([k,p])=>tileOf(k,p)).join('')}</div>
   ${kineSection()}
   <h2 class="sec">Étirements & jours difficiles</h2>
-  <div class="tiles">${Object.entries(PROGS).filter(([,p])=>p.etir||p.douce).map(([k,p])=>tileOf(k,p)).join('')}</div>
+  <div class="tiles">${Object.entries(PROGS).filter(([,p])=>(p.etir||p.douce)&&!p.mob).map(([k,p])=>tileOf(k,p)).join('')}<button class="tile" id="goMob"><img class="t-bn" src="img/b-stretch.webp" alt=""><span class="t-tx"><b>Mobilité & détente</b><small>7 zones · séries de 5 à 10 min</small></span></button></div>
   <button class="rules" id="alertBtn"><span>📜</span><span><b>Règles pour tes genoux</b><small>et signaux d'alerte : quand arrêter</small></span><span class="go">›</span></button>`;
   app.querySelector('#alertBtn').onclick=alertSheet;
   bindDaily();
@@ -658,7 +660,7 @@ function home(){
   app.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{S.set('fmt',b.dataset.fmt);home()});
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;S.set('lvl',level);home()});
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>start(b.dataset.p));
-  {const k=app.querySelector('#kEdit');if(k)k.onclick=()=>kineEditor();const g=app.querySelector('#rGo');if(g)g.onclick=()=>{setOpen.add('🩹 Névralgie cervicale');tab='set';render();setTimeout(()=>{const e=[...document.querySelectorAll('details.sect')].find(x=>/Névralgie/.test(x.textContent));if(e)e.scrollIntoView({block:'start'})},50)}}
+  {const gm=app.querySelector('#goMob');if(gm)gm.onclick=()=>{libMode='mob';tab='lib';render()};const k=app.querySelector('#kEdit');if(k)k.onclick=()=>kineEditor();const g=app.querySelector('#rGo');if(g)g.onclick=()=>{setOpen.add('🩹 Névralgie cervicale');tab='set';render();setTimeout(()=>{const e=[...document.querySelectorAll('details.sect')].find(x=>/Névralgie/.test(x.textContent));if(e)e.scrollIntoView({block:'start'})},50)}}
 }
 let dailyOpen=false;
 let dDraft=null;
@@ -1220,11 +1222,19 @@ function alertSheet(){
   m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.appendChild(m);
 }
 function lib(){
-  const list=Object.entries(EX).filter(([,e])=>libF==='all'||e.z===libF);
-  app.innerHTML=`<header class="pg"><h1>Exercices</h1><p>Touche un exercice pour voir les consignes et son schéma.</p></header><div style="height:16px"></div>
+  const seg=`<div class="pill-row" style="margin:16px 0 14px"><button data-lm="lib" class="${libMode==='lib'?'on':''}">Renforcement</button><button data-lm="mob" class="${libMode==='mob'?'on':''}">Mobilité & détente</button></div>`;
+  const bindSeg=()=>{app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{libMode=b.dataset.lm;lib()})};
+  if(libMode==='mob'){
+    app.innerHTML=`<header class="pg"><h1>Exercices</h1><p>Mobilité, étirements doux et respiration, par zone.</p></header>${seg}${mobView()}`;
+    bindSeg();app.querySelectorAll('[data-mz]').forEach(b=>b.onclick=()=>{mobZ=b.dataset.mz;lib()});
+    app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>start(b.dataset.p));return;
+  }
+  const list=Object.entries(EX).filter(([,e])=>e.z!=='mob'&&(libF==='all'||e.z===libF));
+  app.innerHTML=`<header class="pg"><h1>Exercices</h1><p>Touche un exercice pour voir les consignes et son schéma.</p></header>${seg}
   <div class="filter">${[['all','Tous'],['knee','Genou'],['back','Dos'],['cardio','Cardio'],['upper','Haut du corps'],['stretch','Étirements']].map(([k,l])=>`<button data-f="${k}" class="${libF===k?'on':''}">${l}</button>`).join('')}</div>
   ${list.map(([id,e])=>`<details class="ex"><summary><span class="tag" style="background:${C[e.z]}">${ZL[e.z]}</span>${e.n}<span class="equip">${e.eq}</span></summary><div class="body">${window.figureSVG&&window.FIGURES&&FIGURES[id]?`<div class="figbox">${figureSVG(Object.keys(EX).find(k=>EX[k]===e))}</div>`:''}${e.d}<ul>${e.c.map(x=>`<li>${x}</li>`).join('')}</ul>${nevOn()&&HAUT.has(Object.keys(EX).find(k=>EX[k]===e))?'<div class="men" style="border-left-color:#c0392b"><b>Retiré des séances</b> tant que le mode névralgie est activé.</div>':''}${nevOn()&&NEVNOTE[Object.keys(EX).find(k=>EX[k]===e)]?`<div class="men" style="border-left-color:#c0392b">${NEVNOTE[Object.keys(EX).find(k=>EX[k]===e)]}</div>`:''}${e.m?`<div class="men"><b>Ménisque :</b> ${e.m}</div>`:''}${e.w?`<div class="warn">⚠ ${e.w}</div>`:''}</div></details>`).join('')}`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{libF=b.dataset.f;lib()});
+  bindSeg();
 }
 function hist(){
   const h=S.get('hist',[]).filter(x=>!x.supprime).sort((a,b)=>b.date.localeCompare(a.date));
@@ -1300,6 +1310,59 @@ function announce(st){
 }
 let tempoTok=0;
 function stopTempo(){tempoTok++;const b=document.getElementById('tempo');if(b)b.textContent='🎵 Rythme guidé'}
+/* ---------- Mobilité & détente (bibliothèque complémentaire) ---------- */
+Object.assign(EX,{
+  hipCercle:{n:"Cercles de hanche debout",z:'mob',eq:"Mur",t:'reps',side:true,d:"Debout, mains au mur. Monte un genou devant toi, puis dessine lentement un grand cercle avec le genou : vers l'extérieur, en arrière, puis retour.",c:["Le pied d'appui reste fixe, sans pivoter","Bassin stable, buste droit","Cercles lents et amples, sans forcer"],p:["Genou d'appui légèrement déverrouillé, jamais en rotation","Réduis le cercle si la hanche accroche ou pince"]},
+  hipBalancier:{n:"Balancier de jambe",z:'mob',eq:"Mur",t:'reps',side:true,d:"Debout, mains au mur. Balance une jambe d'avant en arrière, genou presque tendu, comme un pendule.",c:["Amplitude progressive","Le buste ne bouge pas","Respire calmement"],p:["Pas d'élan brusque","Pied d'appui à plat, sans pivoter"]},
+  piriforme:{n:"Étirement du fessier (allongé)",z:'mob',eq:"Tapis de sol",t:'time',side:true,d:"Allongé, genoux pliés. Pose la cheville droite sur le genou gauche, puis rapproche doucement la cuisse gauche de toi avec les mains.",c:["Dos et tête posés au sol","Étirement dans la fesse, pas dans le genou","Respire lentement"],p:["Arrête si douleur à l'intérieur du genou : réduis l'amplitude","Ne force pas sur le genou croisé"]},
+  chevCercle:{n:"Cercles de cheville (assis)",z:'mob',eq:"Chaise",t:'reps',side:true,d:"Assis, une jambe tendue devant toi, pied en l'air. Dessine de grands cercles lents avec le pied, dans un sens puis dans l'autre.",c:["Seule la cheville bouge","Grands cercles lents","5 dans chaque sens"],p:["Après une entorse récente : demande d'abord à ton kiné"]},
+  alphabetPied:{n:"Alphabet avec le pied",z:'mob',eq:"Chaise",t:'time',side:true,d:"Assis, jambe tendue, pied en l'air. Écris les lettres de l'alphabet en majuscules avec la pointe du pied.",c:["Lettres grandes et nettes","La jambe reste immobile","Change de pied à la fin"],p:["Si la cuisse fatigue, pose le talon et continue"]},
+  genouMur:{n:"Genou vers le mur (cheville)",z:'mob',eq:"Mur",t:'reps',side:true,d:"Face au mur, un pied à une main du mur, l'autre derrière. Avance doucement le genou avant vers le mur, talon au sol, puis reviens.",c:["Talon avant collé au sol","Genou dans l'axe du 2e orteil","Petite amplitude, sans plier fort"],p:["Flexion du genou modérée : ne cherche pas à toucher le mur","Recule le pied si ça tire derrière le genou"]},
+  bascTalons:{n:"Bascule talons-pointes",z:'mob',eq:"Mur",t:'reps',d:"Debout, mains au mur. Monte sur la pointe des pieds, redescends, puis lève les orteils en gardant les talons au sol.",c:["Mouvement lent et contrôlé","Corps droit","Respire régulièrement"],p:["Garde les mains au mur pour l'équilibre"]},
+  basculeDebout:{n:"Bascule du bassin debout (dos au mur)",z:'mob',eq:"Mur",t:'reps',d:"Dos au mur, pieds à 20 cm du mur, genoux déverrouillés. Plaque le bas du dos contre le mur, puis creuse légèrement.",c:["Seul le bassin bouge","Épaules posées","Expire en plaquant le dos"],p:["Petite amplitude si le bas du dos est douloureux"]},
+  horloge:{n:"Horloge du bassin (allongé)",z:'mob',eq:"Tapis de sol",t:'reps',d:"Allongé, genoux pliés. Imagine une horloge sous ton bassin : fais-le rouler lentement vers 12 h, 3 h, 6 h et 9 h, en tournant.",c:["Mouvements petits et lents","Dos détendu","5 tours dans chaque sens"],p:["Reste dans une zone sans douleur"]},
+  hancheHausse:{n:"Hausser la hanche debout",z:'mob',eq:"Aucun",t:'reps',side:true,d:"Debout, jambes tendues. Monte une hanche vers les côtes sans plier le genou : le pied décolle à peine. Redescends lentement.",c:["Jambes tendues","Le mouvement vient du bassin","Mains sur les hanches si besoin"],p:["Tiens-toi à un mur si l'équilibre est juste"]},
+  rotBuste:{n:"Rotation du buste assis",z:'mob',eq:"Chaise",t:'reps',side:true,d:"Assis au bord d'une chaise, bras croisés sur la poitrine. Tourne doucement le buste d'un côté, reviens, puis de l'autre.",c:["Le bassin reste face à l'avant","La tête suit le buste","Expire en tournant"],p:["Ne force pas en bout de course","En pause pendant la névralgie"]},
+  extThorax:{n:"Extension du haut du dos sur chaise",z:'mob',eq:"Chaise",t:'reps',d:"Assis, dos contre un dossier qui arrive sous les omoplates. Bras croisés, penche le haut du dos en arrière par-dessus le dossier, puis reviens.",c:["Le bas du dos reste calé","Menton neutre, sans basculer la tête","Expire en arrière"],p:["En pause pendant la névralgie"]},
+  inclinaison:{n:"Inclinaison latérale debout",z:'mob',eq:"Aucun",t:'reps',side:true,d:"Debout, bras le long du corps. Fais glisser une main le long de la cuisse en penchant le buste sur le côté, puis remonte.",c:["Pas de rotation du buste","Bassin fixe","Expire en descendant"],p:["En pause pendant la névralgie"]},
+  glisseMur:{n:"Glissements des bras au mur",z:'mob',eq:"Mur",t:'reps',d:"Dos au mur, bras en chandelier contre le mur. Fais glisser les bras vers le haut aussi loin que possible sans décoller, puis redescends.",c:["Bas du dos contre le mur","Épaules basses","Lent, sans douleur"],p:["En pause pendant la névralgie","Arrête si fourmillements dans le bras"]},
+  pendule:{n:"Pendule d'épaule",z:'mob',eq:"Table",t:'time',side:true,d:"Penché en avant, une main sur une table. Laisse pendre l'autre bras relâché et fais-le osciller doucement par le mouvement du corps.",c:["Bras complètement détendu","Petits cercles ou va-et-vient","Respire lentement"],p:["En pause pendant la névralgie"]},
+  brasCroise:{n:"Bras croisé devant la poitrine",z:'mob',eq:"Aucun",t:'time',side:true,d:"Amène un bras tendu devant la poitrine et rapproche-le doucement avec l'autre main, au-dessus du coude.",c:["Épaule basse","Étirement à l'arrière de l'épaule","Respire calmement"],p:["En pause pendant la névralgie"]},
+  respVentre:{n:"Respiration abdominale",z:'mob',eq:"Tapis de sol",t:'reps',d:"Allongé, genoux pliés, une main sur le ventre. Inspire par le nez en gonflant le ventre, expire lentement par la bouche en le laissant redescendre.",c:["Le ventre bouge, la poitrine peu","Inspire 4 s, expire 6 s","Une répétition = une respiration"],p:["Asthme : en cas de sifflement ou d'oppression, arrête et prends ton traitement habituel","Pas de vertige : sinon, respire plus doucement"]},
+  coherence:{n:"Cohérence cardiaque",z:'mob',eq:"Chaise",t:'reps',d:"Assis, dos droit, pieds au sol. Inspire 5 secondes, expire 5 secondes, sans pause, pendant 3 minutes.",c:["Respiration fluide, sans forcer","Les yeux peuvent se fermer","Une répétition = un cycle de 10 s"],p:["Asthme : respire à ton rythme si 5 s est trop long"]},
+  levres:{n:"Expiration lèvres pincées",z:'mob',eq:"Chaise",t:'reps',d:"Assis, épaules relâchées. Inspire par le nez 2 secondes, puis souffle lentement 4 secondes à travers les lèvres pincées, comme pour faire vaciller une bougie.",c:["Expiration deux fois plus longue","Sans forcer le souffle","Épaules relâchées"],p:["Aide à calmer l'essoufflement, mais ne remplace pas ton traitement de l'asthme"]},
+  relaxProg:{n:"Relâchement musculaire progressif",z:'mob',eq:"Tapis de sol",t:'reps',d:"Allongé. Contracte 5 secondes un groupe de muscles, puis relâche 10 secondes en expirant : pieds, mollets, cuisses, fessiers, ventre, mains, puis visage.",c:["Contraction modérée, jamais à fond","Sens la différence au relâchement","Une répétition = un groupe de muscles"],p:["Névralgie : ne contracte pas les épaules ni le cou","Cuisses : contraction douce pour le genou"]}
+});
+const MOB=[
+  {k:'hanche',n:"Mobilité des hanches",ic:'⟲',d:"Garder des hanches mobiles soulage le genou et le bas du dos.",items:[['hipCercle',1,6,15],['hipBalancier',1,10,15],['etPsoas',2,30,10],['piriforme',2,30,10]]},
+  {k:'cheville',n:"Mobilité des chevilles",ic:'◡',d:"Une cheville souple répartit mieux les charges et protège le genou à la marche.",items:[['chevCercle',1,10,10],['alphabetPied',1,40,10],['genouMur',2,10,15],['bascTalons',2,12,20]]},
+  {k:'bassin',n:"Mobilité du bassin",ic:'◒',d:"Mobiliser le bassin détend les lombaires et améliore le contrôle du tronc.",items:[['bascule',2,10,15],['basculeDebout',2,10,15],['horloge',1,10,15],['hancheHausse',2,8,15]]},
+  {k:'thorax',n:"Mobilité thoracique",ic:'⌒',d:"Le haut du dos raide fait travailler le cou et les lombaires à sa place.",haut:true,items:[['chat',2,8,15],['rotBuste',2,8,15],['extThorax',2,8,15],['inclinaison',2,8,15]]},
+  {k:'epaule',n:"Mobilité des épaules",ic:'◠',d:"Des épaules mobiles et basses, sans tension dans le cou.",haut:true,items:[['epaulesCercles',2,10,15],['omoplates',2,10,15],['glisseMur',2,8,15],['pendule',1,30,10],['brasCroise',1,30,10]]},
+  {k:'doux',n:"Étirements doux",ic:'〰',d:"Des étirements tenus en douceur, sans jamais forcer.",items:[['genouPoitrine',2,30,10],['etIschio',2,30,10],['etMollet',2,30,10],['etAdduct',2,30,10],['rotation',2,30,10]]},
+  {k:'respi',n:"Respiration et relaxation",ic:'☾',d:"Calmer la respiration et relâcher les tensions, par exemple le soir ou après une séance.",items:[['respVentre',1,10,20],['coherence',1,18,20],['levres',1,8,20],['relaxProg',1,7,0]]}];
+['rotBuste','extThorax','inclinaison','glisseMur','pendule','brasCroise','epaulesCercles','omoplates'].forEach(k=>HAUT.add(k));
+Object.assign(TEMPO,{respVentre:[['Inspire par le nez',4],['Expire lentement',6]],coherence:[['Inspire',5],['Expire',5]],levres:[['Inspire par le nez',2],['Souffle, lèvres pincées',4]],relaxProg:[['Contracte',5],['Relâche et expire',10]],
+  hipBalancier:[['Devant',1.5],['Derrière',1.5]],hipCercle:[['Monte',1.5],['Ouvre',1.5],['Redescends',1.5]],basculeDebout:[['Plaque le dos',2],['Creuse',2]],bascTalons:[['Pointes',2],['Talons',2]],rotBuste:[['Tourne',2],['Reviens',2]],extThorax:[['En arrière',2],['Reviens',2]],glisseMur:[['Monte',3],['Redescends',3]]});
+function mobProgs(){MOB.forEach(z=>{PROGS['mob_'+z.k]={n:z.n,z:'mob',l:z.ic,etir:true,mob:true,d:z.d,items:z.items.map(([id,s,v,r])=>[id,[s,s],[v,v],r])}})}
+let mobZ=null;
+function mobView(){
+  const nev=nevOn();
+  const z=MOB.find(x=>x.k===mobZ)||MOB[0];mobZ=z.k;
+  const paused=nev&&z.haut;const items=paused?[]:itemsOf('mob_'+z.k);
+  const dose=(id,s,v)=>{const e=EX[id];const u=e.t==='time'?`${v} s`:`${v} rép.`;return `${s>1?s+' × ':''}${u}${e.side?' par côté':''}`};
+  return `<div class="filter mobz">${MOB.map(x=>`<button data-mz="${x.k}" class="${x.k===z.k?'on':''}">${x.ic} ${x.n.replace(/^Mobilité (des |du |de la )?/,'').replace(/^./,c=>c.toUpperCase())}${nev&&x.haut?' ⏸':''}</button>`).join('')}</div>
+  <div class="card mobhead"><h3>${z.n}</h3><p style="font-size:14px;color:var(--muted);line-height:1.45">${z.d}</p>
+  ${paused?`<div class="men" style="margin-top:10px;border-left-color:#c0392b">En pause pendant la névralgie : ces exercices sollicitent le cou et les épaules. Ils reviendront quand ton kiné ou ton médecin t'autorisera à reprendre le haut du corps.</div>`
+   :`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px"><span style="color:var(--gold2)">≈ ${estMin(PROGS['mob_'+z.k])} min · ${items.length} exercices</span><button class="hc-go" data-p="mob_${z.k}" style="width:auto;margin:0;padding:10px 18px">Lancer la série <span>›</span></button></div>`}</div>
+  ${z.items.map(([id,s,v])=>{const e=EX[id];if(!e)return '';const off=nev&&HAUT.has(id);const pr=e.p||[e.m,e.w].filter(Boolean);
+    return `<details class="ex mobex"${off?' style="opacity:.55"':''}><summary><span class="tag" style="background:var(--stretch)">${dose(id,s,v)}</span>${e.n}<span class="equip">${e.eq}</span></summary><div class="body">
+    ${window.FIGURES&&FIGURES[id]?`<div class="figbox">${figureSVG(id)}</div>`:''}<p>${e.d}</p>
+    <div class="lbl">Consignes</div><ul>${e.c.map(x=>`<li>${x}</li>`).join('')}</ul>
+    ${pr.length?`<div class="lbl">Précautions</div><ul class="prec">${pr.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+    ${off?'<p class="w">⏸ En pause pendant la névralgie.</p>':''}</div></details>`}).join('')}`;
+}
+
 async function runTempo(){
   const st=steps[idx];if(!st||st.kind!=='work')return;const my=++tempoTok;const wait=ms=>new Promise(r=>setTimeout(r,ms));const alive=()=>my===tempoTok&&steps[idx]===st;
   const b=document.getElementById('tempo');if(b)b.textContent='⏹ Arrêter le rythme';
@@ -1368,7 +1431,7 @@ function draw(){
     <div class="pset">${st.sets>1?`Série ${st.set} / ${st.sets}`:''}${sideTxt}</div>
     ${window.figureSVG&&window.FIGURES&&FIGURES[st.id]?`<div class="figbox pfig">${figureSVG(st.id)}</div>`:''}
     ${timed?ring():target}
-    <ul class="cues">${e.c.map(x=>`<li>• ${x}</li>`).join('')}</ul>${nevOn()&&NEVNOTE[st.id]?`<div class="men pm" style="border-left-color:#c0392b">${NEVNOTE[st.id]}</div>`:''}${e.m?`<div class="men pm">${e.m}</div>`:''}`;
+    <ul class="cues">${e.c.map(x=>`<li>• ${x}</li>`).join('')}</ul>${nevOn()&&NEVNOTE[st.id]?`<div class="men pm" style="border-left-color:#c0392b">${NEVNOTE[st.id]}</div>`:''}${(e.m||e.p)?`<div class="men pm">${e.m||e.p.join(' · ')}</div>`:''}`;
   }
   const timed=isTimed(st);
   P.innerHTML=`<div class="ptop"><button id="quit">✕ Quitter</button><span style="font-size:13px;color:var(--muted)">${PROGS[curProg].n} <button id="vox" style="font-size:18px;margin-left:6px;vertical-align:middle">${S.get('voice',true)?'🔊':'🔇'}</button></span><button id="prev">‹ Préc.</button></div>

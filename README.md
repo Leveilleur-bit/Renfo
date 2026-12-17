@@ -69,3 +69,6 @@ Trois circuits de ≈ 30 min (`globalA` Poussée, `globalB` Tirage, `globalC` É
 - `suivi[].lendemain` : `pire` | `pareil` | `mieux`, état du genou le lendemain d'une séance. `pire` fait proposer la séance « Genou irritable » sur l'accueil.
 - `tour_taille[]` : `{id: "w<jour>", jour, cm}` (Mesures → Tours), repère de perte de gras.
 - `tests[].pont_s` : pont fessier tenu (secondes, max 120), test de force-endurance du dos et des fessiers.
+
+## Mobilité & détente
+Bibliothèque complémentaire (onglet Exercices → Mobilité & détente), 7 zones (`MOB`) : hanches, chevilles, bassin, thoracique, épaules, étirements doux, respiration et relaxation. Chaque exercice a un schéma, une dose, des consignes (`c`) et des précautions (`p`). Chaque zone se lance en série guidée : programmes `mob_hanche`, `mob_cheville`, `mob_bassin`, `mob_thorax`, `mob_epaule`, `mob_doux`, `mob_respi` (`etir: true`, ne comptent pas dans les 3 séances de la semaine). En mode névralgie, les zones thoracique et épaules sont en pause.
