@@ -21,12 +21,12 @@ Matériel : élastique, tapis de marche, rameur. Suivi du poids intégré. Thèm
   }],
   "suivi": [{"id": "j2026-11-14", "jour": "2026-11-14", "douleur": 2,
              "gonflement": "aucun|léger|net", "symptomes": ["blocage", "dérobement", "raideur matin"]}],
-  "taille_cm": 178, "annee_naissance": 1980, "questions_kine": "…",
+  "taille_cm": 170, "annee_naissance": 2000, "questions_kine": "…",
   "ajustements": {"pont": {"d": 2, "s": 0, "vu": "ISO"}},
-  "cuisses": [{"id": "c2026-11-14", "jour": "2026-11-14", "droite_cm": 52, "gauche_cm": 54.5}],
+  "cuisses": [{"id": "c2026-11-14", "jour": "2026-11-14", "droite_cm": 50, "gauche_cm": 50}],
   "quotidien": [{"id": "q2026-11-14", "jour": "2026-11-14", "score": 34, "reponses": {"escMontee": 1, "escDescente": 2, "chaiseBasse": 1, "marche30": 0, "pivot": 3, "sommeil": 1, "assis": 2, "ramasser": 1}}],
   "tests": [{"id": "t2026-11-14", "jour": "2026-11-14", "assis30": 11, "chaise_s": 45, "equi_d_s": 18, "equi_g_s": 40, "douleur": 1}],
-  "poids": [{"id": "p2026-11-14", "jour": "2026-11-14", "kg": 83.2, "supprime": false}]
+  "poids": [{"id": "p2026-11-14", "jour": "2026-11-14", "kg": 70, "supprime": false}]
 }
 ```
 
